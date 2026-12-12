@@ -69,40 +69,12 @@
       color: #4a90e2;
       font-weight: bold;
     }
-    #profile-photo {
-      /* 1. 脫離文檔流，實現精確定位 */
-      position: absolute; 
-      
-      /* 2. 將照片釘在右側邊緣 */
-      right: 350px;
-      
-      /* 3. 將照片釘在上側邊緣 */
-      top: 175px;
-      
-      /* 4. 設定照片大小 */
-      width: 250px;
-      height: 350px;
-      
-      /* 5. 讓照片呈現圓形 */
-      border-radius: 100%;
-      
-      /* 6. 保持比例並填滿空間 */
-      object-fit: cover; 
-      
-      /* 7. 增加輕微陰影，讓照片更有立體感 */
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      
-      /* 8. 確保圖片位於其他內容的上方 */
-      z-index: 1000;
-    }
   </style>
 </head>
 <body>
   <div class="container">
     <h1>個人履歷表</h1>
     <h3 style="text-align:center; color:#666;">亞洲大學 經營管理學系</h3>
-
-    <img id="profile-photo" src="images/01.jpg" alt="Profile Picture">
 
     <!-- 基本資料 -->
     <div class="section">
@@ -197,7 +169,7 @@
 
         pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight * scaleFactor);
 
-        pdf.save('康芯綾_個人履歷.pdf');
+        pdf.save('康芯綾_個人履歷.pdf');('康芯綾_個人履歷.pdf');
       }
     </script>
 
@@ -218,3 +190,36 @@
   </script>
 </body>
 </html>
+
+<img id="profile-photo" src="images/01.jpg" alt="Profile Picture">
+<style>
+/* 這是 CSS 註釋 */
+/* 僅供您自己閱讀，不會影響網頁功能 */
+
+#profile-photo {
+    /* 1. 脫離文檔流，實現精確定位 */
+    position: absolute; 
+    
+    /* 2. 將照片釘在右側邊緣，距離右邊 30px */
+    right: 350px;
+    
+    /* 3. 將照片釘在上側邊緣，距離頂部 30px */
+    top: 175px;
+    
+    /* 4. 設定照片大小 */
+    width: 250px;
+    height: 350px;
+    
+    /* 5. (選用) 讓照片呈現圓形 */
+    border-radius: 100%
+    
+    /* 6. (選用) 如果圖片不是正方形，保持比例並填滿空間 */
+    object-fit  cover; 
+    
+    /* 7. (選用) 增加輕微陰影，讓照片更有立體感 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    
+    /* 8. 確保圖片位於其他內容的上方 */
+    z-index: 1000;
+}
+</style>
