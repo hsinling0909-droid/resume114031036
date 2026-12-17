@@ -12,6 +12,7 @@
       padding: 0;
     }
     .container {
+      position: relative;
       width: 85%;
       max-width: 900px;
       margin: 40px auto;
@@ -70,30 +71,24 @@
       font-weight: bold;
     }
     #profile-photo {
-      /* 1. 脫離文檔流，實現精確定位 */
-      position: absolute; 
-      
-      /* 2. 將照片釘在右側邊緣 */
-      right: 350px;
-      
-      /* 3. 將照片釘在上側邊緣 */
-      top: 175px;
-      
-      /* 4. 設定照片大小 */
-      width: 250px;
-      height: 350px;
-      
-      /* 5. 讓照片呈現圓形 */
-      border-radius: 100%;
-      
-      /* 6. 保持比例並填滿空間 */
-      object-fit: cover; 
-      
-      /* 7. 增加輕微陰影，讓照片更有立體感 */
+      position: absolute;
+      right: 40px;
+      top: 140px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
       box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-      
-      /* 8. 確保圖片位於其他內容的上方 */
-      z-index: 1000;
+      z-index: 10;
+    }
+    @media (max-width: 650px) {
+      #profile-photo {
+        position: static;
+        display: block;
+        margin: 15px auto;
+        width: 120px;
+        height: 120px;
+      }
     }
   </style>
 </head>
@@ -172,49 +167,4 @@
       <button class="btn" onclick="exportPDF()">直接下載 PDF</button>
     </div>
 
-    <!-- JS PDF Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script>
-      async function exportPDF() {
-        const element = document.querySelector('.container');
-
-        // 使用 html2canvas 擷取畫面
-        const canvas = await html2canvas(element, { scale: 2 });
-        const imgData = canvas.toDataURL('image/png');
-
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF('p', 'pt', 'a4');
-
-        const pdfWidth = pdf.internal.pageSize.getWidth();
-        const pdfHeight = pdf.internal.pageSize.getHeight();
-
-        // 將整個履歷縮放成一頁
-        const imgWidth = pdfWidth;
-        const imgHeight = canvas.height * (pdfWidth / canvas.width);
-
-        const scaleFactor = pdfHeight / imgHeight; // 使內容全部塞進一頁
-
-        pdf.addImage(imgData, 'PNG', 0, 0, imgWidth, imgHeight * scaleFactor);
-
-        pdf.save('康芯綾_個人履歷.pdf');
-      }
-    </script>
-
-    <!-- JavaScript 按鈕互動 -->
-    <div class="section">
-      <div class="section-title">互動功能</div>
-      <button class="btn" onclick="showMessage()">點我查看問候訊息</button>
-      <div id="msg"></div>
-    </div>
-
-    <footer>© 2025 個人履歷表範本</footer>
-  </div>
-
-  <script>
-    function showMessage() {
-      document.getElementById("msg").textContent = "祝你今天順利又充實！";
-    }
-  </script>
-</body>
-</html>
+    <!-- JS PDF
